@@ -118,7 +118,7 @@ variable "allow_nested_items_to_be_public" {
 }
 
 variable "network_rules" {
-  description = "Network rules restricing access to the storage account."
+  description = "Network rules restricting access to the storage account. Allow is explicitly managed; Allow with only AzureServices bypass and no exceptions is normalized to None to avoid AzureRM refresh drift."
   type = object({
     default_action      = optional(string, "Deny")
     bypass              = optional(list(string), ["None"]),
@@ -169,6 +169,18 @@ variable "blob_properties" {
   })
   default     = null
   description = "Specifies blob service properties."
+}
+
+variable "cors_rules" {
+  type = list(object({
+    allowed_origins    = list(string)
+    allowed_methods    = list(string)
+    allowed_headers    = list(string)
+    exposed_headers    = list(string)
+    max_age_in_seconds = number
+  }))
+  description = "CORS rules for the Blob service. Each rule specifies the allowed origins, methods, headers, exposed headers, and max age."
+  default     = []
 }
 
 # todo: remove in favour of blob_properties variable in next major version
