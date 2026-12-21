@@ -3,12 +3,6 @@ variable "resource_group_name" {
   description = "Resource Group Name where resources should be placed."
 }
 
-variable "dns_resource_group_name" {
-  type        = string
-  description = "DNS Resource Group Name where resources should be placed."
-  default     = "p-dns-pri"
-}
-
 variable "location" {
   type        = string
   description = "Location where resources should be placed."
@@ -181,20 +175,6 @@ variable "cors_rules" {
 variable "enable_versioning" {
   type        = bool
   description = "Is versioning enabled? Default to false."
-  default     = false
-}
-
-# This one is unused in the module
-variable "last_access_time_enabled" {
-  type        = bool
-  description = "Is the last access time based tracking enabled? Default to false."
-  default     = false
-}
-
-# This one is unused in the module
-variable "change_feed_enabled" {
-  type        = bool
-  description = "Is the blob service properties for change feed events enabled? Defaults to false."
   default     = false
 }
 
